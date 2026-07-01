@@ -44,6 +44,25 @@ adresinden çeker.
   (dolu ise `~/.medical_voice_app/models_catalog.json`'a yazılır → yeni modeller
   kod güncellemesi olmadan eklenebilir).
 
+## Güvenlik (imzalı güncellemeler)
+
+Bu repo public olduğu için istemciler buradaki hiçbir veriye körü körüne
+güvenmez:
+
+- `ses.json`'un tamamı (`signature` alanı hariç) **Ed25519** ile imzalıdır.
+  Özel anahtar yalnızca geliştirici makinesindedir (`~/.ses_keys/`,
+  hiçbir repoya konmaz); açık anahtar uygulamaya gömülüdür.
+- İmza geçersiz/eksikse istemci dosyayı **tamamen yok sayar**
+  (ne güncelleme önerir ne remote config uygular). Bu repo veya GitHub
+  hesabı ele geçirilse bile imza üretilemeden istemcilere kod dağıtılamaz.
+- İndirilen zip'in **SHA-256** özeti imzalı JSON'daki değerle doğrulanır;
+  `download_url` yalnızca bu reponun Releases adresinden olabilir.
+- `ses.json`'u elle düzenledikten sonra imzayı yenilemek için (SES reposunda):
+  `python make_release.py --sign-only ses.json`
+
+`radview.json` ve `cq.json` için aynı imza mekanizması, o uygulamalara
+updater eklenirken kurulacak.
+
 ## Yeni SES sürümü yayınlama
 
 1. SES reposunda `version.py` içindeki `APP_VERSION`'ı artır.
