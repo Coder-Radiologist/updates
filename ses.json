@@ -1,0 +1,14 @@
+{
+  "app": "SES",
+  "latest_version": "1.0.0",
+  "min_version": "1.0.0",
+  "release_notes": "",
+  "download_url": "",
+  "pip_install": false,
+  "config": {
+    "anthropic": {
+      "send_temperature": false
+    },
+    "models_catalog": null
+  }
+}

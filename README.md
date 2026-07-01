@@ -1,0 +1,56 @@
+# updates
+
+SES / RadView / CQ masaüstü uygulamaları için sürüm bilgisi, remote config
+ve güncelleme paketleri. Kaynak kod repoları private'tır; burada yalnızca
+sürüm meta verisi ve derlenmiş/paketlenmiş dosyalar bulunur.
+
+## Dosyalar
+
+| Dosya | Uygulama |
+|---|---|
+| `ses.json` | SES (Tıbbi Ses Tanıma) |
+| `radview.json` | RadView (DICOM Viewer) |
+| `cq.json` | CQ (report_qc / ngram_extractor) |
+
+Uygulamalar açılışta ilgili JSON'u
+`https://raw.githubusercontent.com/Coder-Radiologist/updates/main/<app>.json`
+adresinden çeker.
+
+## JSON formatı
+
+```json
+{
+  "app": "SES",
+  "latest_version": "1.1.0",
+  "min_version": "1.0.0",
+  "release_notes": "Değişiklikler...",
+  "download_url": "https://github.com/Coder-Radiologist/updates/releases/download/ses-v1.1.0/SES-v1.1.0.zip",
+  "pip_install": false,
+  "config": {
+    "anthropic": { "send_temperature": false },
+    "models_catalog": null
+  }
+}
+```
+
+- **latest_version** — mevcut sürümden büyükse kullanıcıya güncelleme önerilir.
+- **min_version** — kullanıcının sürümü bundan küçükse güncelleme **zorunlu** olur
+  (Güncelle veya Çıkış). Kritik API kırılmalarında bunu yükselt.
+- **download_url** — bu repodaki Release asset'inin linki.
+- **pip_install** — `true` ise güncelleme sonrası `pip install -r requirements.txt` çalıştırılır
+  (bağımlılık değiştiyse aç).
+- **config** — remote config; uygulama açılışta cache'ler, kod dağıtmadan davranış
+  değiştirmek için kullanılır. Örn. `anthropic.send_temperature`, `models_catalog`
+  (dolu ise `~/.medical_voice_app/models_catalog.json`'a yazılır → yeni modeller
+  kod güncellemesi olmadan eklenebilir).
+
+## Yeni SES sürümü yayınlama
+
+1. SES reposunda `version.py` içindeki `APP_VERSION`'ı artır.
+2. `python make_release.py` → `SES-v<sürüm>.zip` üretir.
+3. Release oluştur:
+   ```
+   gh release create ses-v<sürüm> SES-v<sürüm>.zip --repo Coder-Radiologist/updates --title "SES v<sürüm>" --notes "..."
+   ```
+4. Bu repodaki `ses.json`'da `latest_version`, `download_url` ve `release_notes`'u
+   güncelleyip push'la. (Zorunlu güncelleme gerekiyorsa `min_version`'ı da yükselt.)
