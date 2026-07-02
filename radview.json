@@ -1,9 +1,11 @@
 {
   "app": "RadView",
-  "latest_version": "0.0.0",
+  "latest_version": "0.2.0",
   "min_version": "0.0.0",
   "release_notes": "",
   "download_url": "",
+  "sha256": "",
   "pip_install": false,
-  "config": {}
+  "config": {},
+  "signature": "e1f7203b4967e21aa1228a92b97a0f985c701ed01a1c12d37b48d8d83309499805cdf0ace02bedfb109330e442b57e00c2a4519384f808a927b3f3f0c88cdd07"
 }

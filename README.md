@@ -60,8 +60,12 @@ güvenmez:
 - `ses.json`'u elle düzenledikten sonra imzayı yenilemek için (SES reposunda):
   `python make_release.py --sign-only ses.json`
 
-`radview.json` ve `cq.json` için aynı imza mekanizması, o uygulamalara
-updater eklenirken kurulacak.
+`radview.json` de aynı anahtarla imzalıdır (imzalama: RadView reposunda
+`node scripts/make-release-info.mjs`, `--sign-only` ile yalnız imza
+yenileme). Her JSON'daki `app` alanı imza kapsamındadır; istemciler kendi
+uygulama adını doğrular — aynı anahtarla imzalı başka bir uygulamanın
+dosyası bunun yerine konamaz. `cq.json` için mekanizma CQ'ya updater
+eklenirken kurulacak.
 
 ## Yeni SES sürümü yayınlama
 
