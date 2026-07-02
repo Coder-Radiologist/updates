@@ -60,6 +60,13 @@ güvenmez:
 - `ses.json`'u elle düzenledikten sonra imzayı yenilemek için (SES reposunda):
   `python make_release.py --sign-only ses.json`
 
+**Anti-rollback:** İstemciler gördükleri en yüksek `latest_version`'ı
+kaydeder; daha eski (imzası geçerli olsa bile) bir JSON sunulursa yok
+sayarlar — eski imzalı bir sürümün/config'in yeniden dağıtılması (replay)
+mümkün değildir. Bunun sonucu: **bir sürümü geri çekmek için
+`latest_version`'ı asla düşürme**; sorunlu sürümü düzeltip daha yüksek
+numaralı yeni bir sürüm yayınla.
+
 `radview.json` de aynı anahtarla imzalıdır (imzalama: RadView reposunda
 `node scripts/make-release-info.mjs`, `--sign-only` ile yalnız imza
 yenileme). Her JSON'daki `app` alanı imza kapsamındadır; istemciler kendi
